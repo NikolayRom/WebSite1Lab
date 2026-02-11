@@ -1,0 +1,338 @@
+/* --- Сброс стилей и Переменные --- */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #c0a16b; /* Золотисто-бежевый */
+    --text-color: #333;
+    --bg-light: #f9f9f9;
+    --bg-dark: #1a1a1a;
+    --white: #ffffff;
+    --font-main: 'Montserrat', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Типографика и Кнопки --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--primary-color);
+}
+
+.btn-main {
+    display: inline-block;
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-main:hover {
+    background-color: #a38655;
+}
+
+/* --- Header --- */
+.header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-list a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.nav-list a:hover {
+    color: var(--accent-color);
+}
+
+.btn-contact {
+    border: 1px solid var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 2px;
+}
+
+.btn-contact:hover {
+    background-color: var(--primary-color);
+    color: var(--white) !important;
+}
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--white);
+    margin-top: 70px; /* Отступ для фиксированного хедера */
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Sections Common --- */
+.section {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: var(--bg-light);
+}
+
+.bg-dark {
+    background-color: var(--bg-dark);
+}
+
+.text-white {
+    color: var(--white);
+}
+
+/* --- About --- */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.stats {
+    margin-top: 30px;
+    display: flex;
+    gap: 30px;
+}
+
+.stats li strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--accent-color);
+}
+
+.placeholder-img {
+    width: 100%;
+    height: 400px;
+    background-color: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 1.2rem;
+}
+
+/* --- Services --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 40px;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+.service-card:hover {
+    border-bottom-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+/* --- Portfolio --- */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-item {
+    height: 300px;
+    background-color: #ccc;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    color: var(--white);
+    font-weight: bold;
+    font-size: 1.2rem;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Добавляем градиент для читаемости текста на заглушках */
+.project-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    transition: 0.3s;
+}
+
+.project-item:hover::before {
+    background: linear-gradient(transparent, rgba(0,0,0,0.4));
+}
+
+.project-item:hover {
+    transform: scale(1.02);
+    transition: 0.3s;
+}
+
+/* Цвета заглушек для портфолио */
+.item-1 { background-color: #7f8c8d; }
+.item-2 { background-color: #95a5a6; }
+.item-3 { background-color: #bdc3c7; }
+.item-4 { background-color: #6c7a89; }
+
+/* --- Contacts --- */
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    color: #ccc;
+}
+
+.contact-list {
+    margin-top: 30px;
+}
+
+.contact-list li {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.contact-list a {
+    color: var(--accent-color);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    padding: 15px;
+    border: none;
+    border-radius: 2px;
+    font-family: inherit;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: #111;
+    color: #666;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+/* --- Адаптивность (Mobile) --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+    }
+
+    .nav-list {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .about-content,
+    .portfolio-grid,
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .placeholder-img {
+        height: 300px;
+    }
+}
